@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>IAM Risk Dashboard</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .heat-low { background: #16a34a; }
+        .heat-medium { background: #f59e0b; }
+        .heat-high { background: #ef4444; }
+        .heat-critical { background: #7f1d1d; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .low { background: #16a34a; }
+        .medium { background: #f59e0b; }
+        .high { background: #ef4444; }
+        .critical { background: #7f1d1d; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+
+        th {
+            background: #334155;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 IAM Risk Assessment Dashboard</h1>
+<div style="text-align:center; margin-bottom:20px;">
+    <h2>CIS IAM Compliance: {{ cis_score }}%</h2>
+    <p>Controls Passed: {{ cis_passed }} / {{ cis_total }}</p>
+</div>
+
+<div style="display:flex; gap:30px; margin:30px 0; flex-wrap:wrap;">
+
+    <div style="flex:1; min-width:300px; background:#1e293b; padding:20px; border-radius:10px;">
+        <h3 style="text-align:center;">Risk Distribution</h3>
+        <canvas id="riskPie"></canvas>
+    </div>
+
+    <div style="flex:1; min-width:300px; background:#1e293b; padding:20px; border-radius:10px;">
+        <h3 style="text-align:center;">User Risk Scores</h3>
+        <canvas id="riskBar"></canvas>
+    </div>
+
+</div>
+
+<h2 style="margin-top:30px;">🔥 Risk Heatmap</h2>
+
+<table style="margin-bottom:30px;">
+    <tr>
+        <th>User</th>
+        <th>Risk Intensity</th>
+    </tr>
+
+    {% for user, data in report.items() %}
+    <tr>
+        <td>{{ user }}</td>
+        <td class="
+            {% if data.score >= 75 %}heat-critical
+            {% elif data.score >= 50 %}heat-high
+            {% elif data.score >= 25 %}heat-medium
+            {% else %}heat-low
+            {% endif %}
+        ">
+            {{ data.score }}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2 style="margin-top:40px;">🕸️ Identity Attack Path Graph</h2>
+
+<div style="
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:30px;
+">
+<div style="margin-bottom:10px; font-size:14px;">
+    🔵 User &nbsp;&nbsp;
+    ⭐ Admin Access &nbsp;&nbsp;
+    ➡️ Arrow shows possible privilege path
+</div>
+    <div id="attackGraph" style="height:450px;"></div>
+</div>
+
+<div class="card-container">
+    <div class="card">Total Users<br><b>{{ total_users }}</b></div>
+    <div class="card low">Low Risk<br><b>{{ low }}</b></div>
+    <div class="card medium">Medium Risk<br><b>{{ medium }}</b></div>
+    <div class="card high">High Risk<br><b>{{ high }}</b></div>
+    <div class="card critical">Critical Risk<br><b>{{ critical }}</b></div>
+</div>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Risk Score</th>
+        <th>Risk Level</th>
+    </tr>
+
+    {% for user, data in report.items() %}
+    <tr>
+        <td>{{ user }}</td>
+        <td>{{ data.score }}</td>
+        <td class="{{ data.level|lower }}">{{ data.level }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<script>
+const reportData = {{ report | tojson }};
+const attackPaths = JSON.parse('{{ attack_paths | tojson | safe }}');
+// ================= ATTACK GRAPH =================
+
+function buildAttackGraph() {
+    if (!attackPaths || attackPaths.length === 0) return;
+
+    const nodesSet = new Set();
+    const edges = [];
+
+    attackPaths.forEach(p => {
+        nodesSet.add(p.source);
+        nodesSet.add(p.target);
+
+        edges.push({
+            from: p.source,
+            to: p.target,
+            arrows: "to",
+            title: p.type   // tooltip instead of always-visible label
+            });
+    });
+
+    const nodes = Array.from(nodesSet).map(n => ({
+    id: n,
+    label: n,
+    shape: n === "AdminAccess" ? "star" : "dot",
+    color:
+        n === "AdminAccess"
+            ? "#ef4444"
+            : "#3b82f6",
+    size: n === "AdminAccess" ? 28 : 16,
+    font: { color: "white" } 
+}));
+
+    const container = document.getElementById("attackGraph");
+
+    const data = {
+        nodes: new vis.DataSet(nodes),
+        edges: new vis.DataSet(edges)
+    };
+
+    const options = {
+    layout: {
+        hierarchical: {
+            enabled: true,
+            direction: "LR",        // left → right flow
+            sortMethod: "directed",
+            levelSeparation: 180,
+            nodeSpacing: 140,
+            treeSpacing: 200
+        }
+    },
+
+    physics: {
+        enabled: false   // IMPORTANT — turn off force chaos
+    },
+
+    edges: {
+        color: "#94a3b8",
+        smooth: {
+            type: "cubicBezier",
+            forceDirection: "horizontal",
+            roundness: 0.4
+        },
+        font: {
+            color: "#cbd5e1",
+            size: 10,
+            strokeWidth: 0
+        }
+    },
+
+    nodes: {
+        borderWidth: 1,
+        font: { color: "white" },
+        margin: 10
+    },
+
+    interaction: {
+        hover: true,
+        navigationButtons: true,
+        zoomView: true
+    }
+};
+    new vis.Network(container, data, options);
+}
+
+buildAttackGraph();
+
+// ---------- Prepare data ----------
+const users = Object.keys(reportData);
+const scores = users.map(u => reportData[u].score);
+
+let low=0, medium=0, high=0, critical=0;
+
+users.forEach(u => {
+    const level = reportData[u].level;
+    if(level==="Low") low++;
+    else if(level==="Medium") medium++;
+    else if(level==="High") high++;
+    else if(level==="Critical") critical++;
+});
+
+// ---------- Pie Chart ----------
+new Chart(document.getElementById("riskPie"), {
+    type: "pie",
+    data: {
+        labels: ["Low","Medium","High","Critical"],
+        datasets: [{
+            data: [low, medium, high, critical],
+            backgroundColor: [
+                "#16a34a",
+                "#f59e0b",
+                "#ef4444",
+                "#7f1d1d"
+            ]
+        }]
+    },
+    options: {
+        plugins: { legend: { labels: { color: "white" } } }
+    }
+});
+
+// ---------- Bar Chart ----------
+new Chart(document.getElementById("riskBar"), {
+    type: "bar",
+    data: {
+        labels: users,
+        datasets: [{
+            label: "Risk Score",
+            data: scores,
+            backgroundColor: "#3b82f6"
+        }]
+    },
+    options: {
+        scales: {
+            x: { ticks: { color: "white" } },
+            y: { ticks: { color: "white" } }
+        },
+        plugins: { legend: { labels: { color: "white" } } }
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,391 @@
+{
+  "RootAccount": {
+    "MFAEnabled": true,
+    "HasAccessKeys": false,
+    "LastUsedDaysAgo": 45
+  },
+
+  "PasswordPolicy": {
+    "MinimumLength": 10,
+    "RequireSymbols": false,
+    "RequireNumbers": true,
+    "RequireUppercase": true,
+    "RequireLowercase": true
+  },
+
+  "Users": [
+
+    {
+      "UserID": "NXC-EXE-001",
+      "UserName": "cto_arjun",
+      "Department": "Executive",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["AdministratorAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 5,
+      "AccessKeys": [{ "CreateDate": "2023-06-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-EXE-002",
+      "UserName": "ceo_priya",
+      "Department": "Executive",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["ReadOnlyAccess", "BillingFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": []
+    },
+
+    {
+      "UserID": "NXC-OPS-001",
+      "UserName": "devops_rahul",
+      "Department": "DevOps",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["AdministratorAccess", "EC2FullAccess", "S3FullAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 6,
+      "AccessKeys": [{ "CreateDate": "2023-04-15T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-OPS-002",
+      "UserName": "devops_sneha",
+      "Department": "DevOps",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["EC2FullAccess", "S3FullAccess", "CloudWatchFullAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 6,
+      "AccessKeys": [{ "CreateDate": "2024-01-10T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-OPS-003",
+      "UserName": "devops_kiran",
+      "Department": "DevOps",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["EC2FullAccess", "IAMFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2023-09-20T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ENG-001",
+      "UserName": "dev_amit",
+      "Department": "Engineering",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["S3ReadOnly", "DynamoDBFullAccess", "LambdaFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2024-03-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ENG-002",
+      "UserName": "dev_pooja",
+      "Department": "Engineering",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["S3ReadOnly", "LambdaReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2024-04-05T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ENG-003",
+      "UserName": "dev_nikhil",
+      "Department": "Engineering",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["DynamoDBFullAccess", "S3FullAccess", "SQSFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2023-12-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ENG-004",
+      "UserName": "dev_tanya",
+      "Department": "Engineering",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["ReadOnlyAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 1,
+      "AccessKeys": [{ "CreateDate": "2024-05-10T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ENG-005",
+      "UserName": "dev_rohit",
+      "Department": "Engineering",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["LambdaFullAccess", "CloudWatchFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2024-02-18T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SRE-001",
+      "UserName": "sre_vikram",
+      "Department": "SRE",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["AdministratorAccess", "CloudWatchFullAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 5,
+      "AccessKeys": [{ "CreateDate": "2023-07-22T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SRE-002",
+      "UserName": "sre_deepa",
+      "Department": "SRE",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["CloudWatchFullAccess", "EC2ReadOnly", "S3ReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2024-01-30T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SEC-001",
+      "UserName": "security_ananya",
+      "Department": "Security",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["SecurityAuditAccess", "IAMReadOnly", "CloudTrailReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2024-03-15T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SEC-002",
+      "UserName": "security_farhan",
+      "Department": "Security",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["SecurityAuditAccess", "GuardDutyFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2024-04-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-DAT-001",
+      "UserName": "data_meera",
+      "Department": "Data",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["AthenaFullAccess", "GlueFullAccess", "S3FullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2024-02-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-DAT-002",
+      "UserName": "data_suresh",
+      "Department": "Data",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["AthenaFullAccess", "S3FullAccess", "RedshiftFullAccess", "GlueFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 5,
+      "AccessKeys": [{ "CreateDate": "2023-10-10T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-DAT-003",
+      "UserName": "data_riya",
+      "Department": "Data",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["S3ReadOnly", "AthenaReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2024-05-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ML-001",
+      "UserName": "ml_aditya",
+      "Department": "ML",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["SageMakerFullAccess", "S3FullAccess", "EC2FullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2024-01-20T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-ML-002",
+      "UserName": "ml_ishaan",
+      "Department": "ML",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["SageMakerFullAccess", "S3FullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2023-11-15T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-FIN-001",
+      "UserName": "finance_kavya",
+      "Department": "Finance",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["BillingReadOnly", "CostExplorerReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": []
+    },
+
+    {
+      "UserID": "NXC-FIN-002",
+      "UserName": "finance_sunil",
+      "Department": "Finance",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["BillingFullAccess", "CostExplorerFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2023-08-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-HR-001",
+      "UserName": "hr_nisha",
+      "Department": "HR",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["S3ReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 1,
+      "AccessKeys": []
+    },
+
+    {
+      "UserID": "NXC-HR-002",
+      "UserName": "hr_ganesh",
+      "Department": "HR",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["S3ReadOnly", "SESFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2023-07-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-MKT-001",
+      "UserName": "marketing_leena",
+      "Department": "Marketing",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["S3ReadOnly", "SESReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": []
+    },
+
+    {
+      "UserID": "NXC-MKT-002",
+      "UserName": "marketing_sahil",
+      "Department": "Marketing",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["S3FullAccess", "SESFullAccess", "SNSFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 3,
+      "AccessKeys": [{ "CreateDate": "2023-05-20T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-QA-001",
+      "UserName": "qa_priyanka",
+      "Department": "QA",
+      "MFAEnabled": true,
+      "AttachedPolicies": ["ReadOnlyAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 1,
+      "AccessKeys": [{ "CreateDate": "2024-04-20T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-QA-002",
+      "UserName": "qa_manish",
+      "Department": "QA",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["ReadOnlyAccess", "S3ReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2024-01-05T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-INT-001",
+      "UserName": "intern_harsh",
+      "Department": "Intern",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["AdministratorAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 4,
+      "AccessKeys": [{ "CreateDate": "2024-03-10T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-INT-002",
+      "UserName": "intern_divya",
+      "Department": "Intern",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["S3ReadOnly"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 1,
+      "AccessKeys": [{ "CreateDate": "2024-04-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SVC-001",
+      "UserName": "svc_cicd_pipeline",
+      "Department": "ServiceAccount",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["EC2FullAccess", "S3FullAccess", "ECSFullAccess", "IAMFullAccess"],
+      "HasWildcardPolicy": true,
+      "CanPrivilegeEscalate": true,
+      "PolicyCount": 7,
+      "AccessKeys": [{ "CreateDate": "2023-03-01T00:00:00Z" }]
+    },
+
+    {
+      "UserID": "NXC-SVC-002",
+      "UserName": "svc_backup_agent",
+      "Department": "ServiceAccount",
+      "MFAEnabled": false,
+      "AttachedPolicies": ["S3FullAccess", "BackupFullAccess"],
+      "HasWildcardPolicy": false,
+      "CanPrivilegeEscalate": false,
+      "PolicyCount": 2,
+      "AccessKeys": [{ "CreateDate": "2023-06-15T00:00:00Z" }]
+    }
+
+  ]
+}
