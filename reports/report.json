@@ -1,0 +1,200 @@
+{
+    "cto_arjun": {
+        "raw_score": 310,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "devops_rahul": {
+        "raw_score": 365,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "sre_vikram": {
+        "raw_score": 365,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "intern_harsh": {
+        "raw_score": 360,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "devops_kiran": {
+        "raw_score": 195,
+        "score": 97.5,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "dev_nikhil": {
+        "raw_score": 70,
+        "score": 35.0,
+        "confidence": 0.68,
+        "level": "Medium"
+    },
+    "data_suresh": {
+        "raw_score": 205,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "ml_ishaan": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "finance_sunil": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "hr_ganesh": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "marketing_sahil": {
+        "raw_score": 70,
+        "score": 35.0,
+        "confidence": 0.68,
+        "level": "Medium"
+    },
+    "qa_manish": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "intern_divya": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "svc_cicd_pipeline": {
+        "raw_score": 290,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "svc_backup_agent": {
+        "raw_score": 65,
+        "score": 32.5,
+        "confidence": 0.66,
+        "level": "Medium"
+    },
+    "devops_sneha": {
+        "raw_score": 235,
+        "score": 100,
+        "confidence": 0.95,
+        "level": "Critical"
+    },
+    "dev_amit": {
+        "raw_score": 50,
+        "score": 25.0,
+        "confidence": 0.62,
+        "level": "Medium"
+    },
+    "dev_pooja": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "dev_tanya": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "dev_rohit": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "sre_deepa": {
+        "raw_score": 50,
+        "score": 25.0,
+        "confidence": 0.62,
+        "level": "Medium"
+    },
+    "security_ananya": {
+        "raw_score": 50,
+        "score": 25.0,
+        "confidence": 0.62,
+        "level": "Medium"
+    },
+    "security_farhan": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "data_meera": {
+        "raw_score": 50,
+        "score": 25.0,
+        "confidence": 0.62,
+        "level": "Medium"
+    },
+    "data_riya": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "ml_aditya": {
+        "raw_score": 50,
+        "score": 25.0,
+        "confidence": 0.62,
+        "level": "Medium"
+    },
+    "qa_priyanka": {
+        "raw_score": 45,
+        "score": 22.5,
+        "confidence": 0.61,
+        "level": "Low"
+    },
+    "ACCOUNT_POLICY": {
+        "raw_score": 25,
+        "score": 12.5,
+        "confidence": 0.56,
+        "level": "Low"
+    },
+    "ceo_priya": {
+        "raw_score": 5,
+        "score": 2.5,
+        "confidence": 0.51,
+        "level": "Low"
+    },
+    "finance_kavya": {
+        "raw_score": 5,
+        "score": 2.5,
+        "confidence": 0.51,
+        "level": "Low"
+    },
+    "hr_nisha": {
+        "raw_score": 5,
+        "score": 2.5,
+        "confidence": 0.51,
+        "level": "Low"
+    },
+    "marketing_leena": {
+        "raw_score": 5,
+        "score": 2.5,
+        "confidence": 0.51,
+        "level": "Low"
+    },
+    "ORG_SECURITY": {
+        "raw_score": 30,
+        "score": 15.0,
+        "confidence": 0.57,
+        "level": "Low"
+    }
+}

@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>IAM Risk Dashboard</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .heat-low { background: #16a34a; }
+        .heat-medium { background: #f59e0b; }
+        .heat-high { background: #ef4444; }
+        .heat-critical { background: #7f1d1d; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .low { background: #16a34a; }
+        .medium { background: #f59e0b; }
+        .high { background: #ef4444; }
+        .critical { background: #7f1d1d; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+
+        th {
+            background: #334155;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🔐 IAM Risk Assessment Dashboard</h1>
+<div style="text-align:center; margin-bottom:20px;">
+    <h2>CIS IAM Compliance: 20.0%</h2>
+    <p>Controls Passed: 1 / 5</p>
+</div>
+
+<div style="display:flex; gap:30px; margin:30px 0; flex-wrap:wrap;">
+
+    <div style="flex:1; min-width:300px; background:#1e293b; padding:20px; border-radius:10px;">
+        <h3 style="text-align:center;">Risk Distribution</h3>
+        <canvas id="riskPie"></canvas>
+    </div>
+
+    <div style="flex:1; min-width:300px; background:#1e293b; padding:20px; border-radius:10px;">
+        <h3 style="text-align:center;">User Risk Scores</h3>
+        <canvas id="riskBar"></canvas>
+    </div>
+
+</div>
+
+<h2 style="margin-top:30px;">🔥 Risk Heatmap</h2>
+
+<table style="margin-bottom:30px;">
+    <tr>
+        <th>User</th>
+        <th>Risk Intensity</th>
+    </tr>
+
+    
+    <tr>
+        <td>cto_arjun</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>devops_rahul</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>sre_vikram</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>intern_harsh</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>devops_kiran</td>
+        <td class="
+            heat-critical
+            
+        ">
+            97.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>dev_nikhil</td>
+        <td class="
+            heat-medium
+            
+        ">
+            35.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>data_suresh</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>ml_ishaan</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>finance_sunil</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>hr_ganesh</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>marketing_sahil</td>
+        <td class="
+            heat-medium
+            
+        ">
+            35.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>qa_manish</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>intern_divya</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>svc_cicd_pipeline</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>svc_backup_agent</td>
+        <td class="
+            heat-medium
+            
+        ">
+            32.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>devops_sneha</td>
+        <td class="
+            heat-critical
+            
+        ">
+            100
+        </td>
+    </tr>
+    
+    <tr>
+        <td>dev_amit</td>
+        <td class="
+            heat-medium
+            
+        ">
+            25.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>dev_pooja</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>dev_tanya</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>dev_rohit</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>sre_deepa</td>
+        <td class="
+            heat-medium
+            
+        ">
+            25.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>security_ananya</td>
+        <td class="
+            heat-medium
+            
+        ">
+            25.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>security_farhan</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>data_meera</td>
+        <td class="
+            heat-medium
+            
+        ">
+            25.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>data_riya</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>ml_aditya</td>
+        <td class="
+            heat-medium
+            
+        ">
+            25.0
+        </td>
+    </tr>
+    
+    <tr>
+        <td>qa_priyanka</td>
+        <td class="
+            heat-low
+            
+        ">
+            22.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>ACCOUNT_POLICY</td>
+        <td class="
+            heat-low
+            
+        ">
+            12.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>ceo_priya</td>
+        <td class="
+            heat-low
+            
+        ">
+            2.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>finance_kavya</td>
+        <td class="
+            heat-low
+            
+        ">
+            2.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>hr_nisha</td>
+        <td class="
+            heat-low
+            
+        ">
+            2.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>marketing_leena</td>
+        <td class="
+            heat-low
+            
+        ">
+            2.5
+        </td>
+    </tr>
+    
+    <tr>
+        <td>ORG_SECURITY</td>
+        <td class="
+            heat-low
+            
+        ">
+            15.0
+        </td>
+    </tr>
+    
+</table>
+
+<h2 style="margin-top:40px;">🕸️ Identity Attack Path Graph</h2>
+
+<div style="
+    background:#1e293b;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:30px;
+">
+<div style="margin-bottom:10px; font-size:14px;">
+    🔵 User &nbsp;&nbsp;
+    ⭐ Admin Access &nbsp;&nbsp;
+    ➡️ Arrow shows possible privilege path
+</div>
+    <div id="attackGraph" style="height:450px;"></div>
+</div>
+
+<div class="card-container">
+    <div class="card">Total Users<br><b>33</b></div>
+    <div class="card low">Low Risk<br><b>12</b></div>
+    <div class="card medium">Medium Risk<br><b>13</b></div>
+    <div class="card high">High Risk<br><b>0</b></div>
+    <div class="card critical">Critical Risk<br><b>8</b></div>
+</div>
+
+<table>
+    <tr>
+        <th>User</th>
+        <th>Risk Score</th>
+        <th>Risk Level</th>
+    </tr>
+
+    
+    <tr>
+        <td>cto_arjun</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>devops_rahul</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>sre_vikram</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>intern_harsh</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>devops_kiran</td>
+        <td>97.5</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>dev_nikhil</td>
+        <td>35.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>data_suresh</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>ml_ishaan</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>finance_sunil</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>hr_ganesh</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>marketing_sahil</td>
+        <td>35.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>qa_manish</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>intern_divya</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>svc_cicd_pipeline</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>svc_backup_agent</td>
+        <td>32.5</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>devops_sneha</td>
+        <td>100</td>
+        <td class="critical">Critical</td>
+    </tr>
+    
+    <tr>
+        <td>dev_amit</td>
+        <td>25.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>dev_pooja</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>dev_tanya</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>dev_rohit</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>sre_deepa</td>
+        <td>25.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>security_ananya</td>
+        <td>25.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>security_farhan</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>data_meera</td>
+        <td>25.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>data_riya</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>ml_aditya</td>
+        <td>25.0</td>
+        <td class="medium">Medium</td>
+    </tr>
+    
+    <tr>
+        <td>qa_priyanka</td>
+        <td>22.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>ACCOUNT_POLICY</td>
+        <td>12.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>ceo_priya</td>
+        <td>2.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>finance_kavya</td>
+        <td>2.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>hr_nisha</td>
+        <td>2.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>marketing_leena</td>
+        <td>2.5</td>
+        <td class="low">Low</td>
+    </tr>
+    
+    <tr>
+        <td>ORG_SECURITY</td>
+        <td>15.0</td>
+        <td class="low">Low</td>
+    </tr>
+    
+</table>
+
+<script>
+const reportData = {"cto_arjun": {"raw_score": 310, "score": 100, "confidence": 0.95, "level": "Critical"}, "devops_rahul": {"raw_score": 365, "score": 100, "confidence": 0.95, "level": "Critical"}, "sre_vikram": {"raw_score": 365, "score": 100, "confidence": 0.95, "level": "Critical"}, "intern_harsh": {"raw_score": 360, "score": 100, "confidence": 0.95, "level": "Critical"}, "devops_kiran": {"raw_score": 195, "score": 97.5, "confidence": 0.95, "level": "Critical"}, "dev_nikhil": {"raw_score": 70, "score": 35.0, "confidence": 0.68, "level": "Medium"}, "data_suresh": {"raw_score": 205, "score": 100, "confidence": 0.95, "level": "Critical"}, "ml_ishaan": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "finance_sunil": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "hr_ganesh": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "marketing_sahil": {"raw_score": 70, "score": 35.0, "confidence": 0.68, "level": "Medium"}, "qa_manish": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "intern_divya": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "svc_cicd_pipeline": {"raw_score": 290, "score": 100, "confidence": 0.95, "level": "Critical"}, "svc_backup_agent": {"raw_score": 65, "score": 32.5, "confidence": 0.66, "level": "Medium"}, "devops_sneha": {"raw_score": 235, "score": 100, "confidence": 0.95, "level": "Critical"}, "dev_amit": {"raw_score": 50, "score": 25.0, "confidence": 0.62, "level": "Medium"}, "dev_pooja": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "dev_tanya": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "dev_rohit": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "sre_deepa": {"raw_score": 50, "score": 25.0, "confidence": 0.62, "level": "Medium"}, "security_ananya": {"raw_score": 50, "score": 25.0, "confidence": 0.62, "level": "Medium"}, "security_farhan": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "data_meera": {"raw_score": 50, "score": 25.0, "confidence": 0.62, "level": "Medium"}, "data_riya": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "ml_aditya": {"raw_score": 50, "score": 25.0, "confidence": 0.62, "level": "Medium"}, "qa_priyanka": {"raw_score": 45, "score": 22.5, "confidence": 0.61, "level": "Low"}, "ACCOUNT_POLICY": {"raw_score": 25, "score": 12.5, "confidence": 0.56, "level": "Low"}, "ceo_priya": {"raw_score": 5, "score": 2.5, "confidence": 0.51, "level": "Low"}, "finance_kavya": {"raw_score": 5, "score": 2.5, "confidence": 0.51, "level": "Low"}, "hr_nisha": {"raw_score": 5, "score": 2.5, "confidence": 0.51, "level": "Low"}, "marketing_leena": {"raw_score": 5, "score": 2.5, "confidence": 0.51, "level": "Low"}, "ORG_SECURITY": {"raw_score": 30, "score": 15.0, "confidence": 0.57, "level": "Low"}};
+const attackPaths = JSON.parse('[{"source": "cto_arjun", "target": "AdminAccess", "type": "DirectAdmin"}, {"source": "cto_arjun", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "cto_arjun", "target": "FullAccess", "type": "WildcardPolicy"}, {"source": "devops_rahul", "target": "AdminAccess", "type": "DirectAdmin"}, {"source": "devops_rahul", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "devops_rahul", "target": "FullAccess", "type": "WildcardPolicy"}, {"source": "devops_sneha", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "devops_sneha", "target": "FullAccess", "type": "WildcardPolicy"}, {"source": "devops_kiran", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "sre_vikram", "target": "AdminAccess", "type": "DirectAdmin"}, {"source": "sre_vikram", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "sre_vikram", "target": "FullAccess", "type": "WildcardPolicy"}, {"source": "data_suresh", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "intern_harsh", "target": "AdminAccess", "type": "DirectAdmin"}, {"source": "intern_harsh", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "intern_harsh", "target": "FullAccess", "type": "WildcardPolicy"}, {"source": "svc_cicd_pipeline", "target": "AdminAccess", "type": "PrivilegeEscalation"}, {"source": "svc_cicd_pipeline", "target": "FullAccess", "type": "WildcardPolicy"}]');
+// ================= ATTACK GRAPH =================
+
+function buildAttackGraph() {
+    if (!attackPaths || attackPaths.length === 0) return;
+
+    const nodesSet = new Set();
+    const edges = [];
+
+    attackPaths.forEach(p => {
+        nodesSet.add(p.source);
+        nodesSet.add(p.target);
+
+        edges.push({
+            from: p.source,
+            to: p.target,
+            arrows: "to",
+            title: p.type   // tooltip instead of always-visible label
+            });
+    });
+
+    const nodes = Array.from(nodesSet).map(n => ({
+    id: n,
+    label: n,
+    shape: n === "AdminAccess" ? "star" : "dot",
+    color:
+        n === "AdminAccess"
+            ? "#ef4444"
+            : "#3b82f6",
+    size: n === "AdminAccess" ? 28 : 16,
+    font: { color: "white" } 
+}));
+
+    const container = document.getElementById("attackGraph");
+
+    const data = {
+        nodes: new vis.DataSet(nodes),
+        edges: new vis.DataSet(edges)
+    };
+
+    const options = {
+    layout: {
+        hierarchical: {
+            enabled: true,
+            direction: "LR",        // left → right flow
+            sortMethod: "directed",
+            levelSeparation: 180,
+            nodeSpacing: 140,
+            treeSpacing: 200
+        }
+    },
+
+    physics: {
+        enabled: false   // IMPORTANT — turn off force chaos
+    },
+
+    edges: {
+        color: "#94a3b8",
+        smooth: {
+            type: "cubicBezier",
+            forceDirection: "horizontal",
+            roundness: 0.4
+        },
+        font: {
+            color: "#cbd5e1",
+            size: 10,
+            strokeWidth: 0
+        }
+    },
+
+    nodes: {
+        borderWidth: 1,
+        font: { color: "white" },
+        margin: 10
+    },
+
+    interaction: {
+        hover: true,
+        navigationButtons: true,
+        zoomView: true
+    }
+};
+    new vis.Network(container, data, options);
+}
+
+buildAttackGraph();
+
+// ---------- Prepare data ----------
+const users = Object.keys(reportData);
+const scores = users.map(u => reportData[u].score);
+
+let low=0, medium=0, high=0, critical=0;
+
+users.forEach(u => {
+    const level = reportData[u].level;
+    if(level==="Low") low++;
+    else if(level==="Medium") medium++;
+    else if(level==="High") high++;
+    else if(level==="Critical") critical++;
+});
+
+// ---------- Pie Chart ----------
+new Chart(document.getElementById("riskPie"), {
+    type: "pie",
+    data: {
+        labels: ["Low","Medium","High","Critical"],
+        datasets: [{
+            data: [low, medium, high, critical],
+            backgroundColor: [
+                "#16a34a",
+                "#f59e0b",
+                "#ef4444",
+                "#7f1d1d"
+            ]
+        }]
+    },
+    options: {
+        plugins: { legend: { labels: { color: "white" } } }
+    }
+});
+
+// ---------- Bar Chart ----------
+new Chart(document.getElementById("riskBar"), {
+    type: "bar",
+    data: {
+        labels: users,
+        datasets: [{
+            label: "Risk Score",
+            data: scores,
+            backgroundColor: "#3b82f6"
+        }]
+    },
+    options: {
+        scales: {
+            x: { ticks: { color: "white" } },
+            y: { ticks: { color: "white" } }
+        },
+        plugins: { legend: { labels: { color: "white" } } }
+    }
+});
+</script>
+
+</body>
+</html>

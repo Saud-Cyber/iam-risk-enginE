@@ -1,0 +1,92 @@
+[
+    {
+        "source": "cto_arjun",
+        "target": "AdminAccess",
+        "type": "DirectAdmin"
+    },
+    {
+        "source": "cto_arjun",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "cto_arjun",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    },
+    {
+        "source": "devops_rahul",
+        "target": "AdminAccess",
+        "type": "DirectAdmin"
+    },
+    {
+        "source": "devops_rahul",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "devops_rahul",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    },
+    {
+        "source": "devops_sneha",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "devops_sneha",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    },
+    {
+        "source": "devops_kiran",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "sre_vikram",
+        "target": "AdminAccess",
+        "type": "DirectAdmin"
+    },
+    {
+        "source": "sre_vikram",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "sre_vikram",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    },
+    {
+        "source": "data_suresh",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "intern_harsh",
+        "target": "AdminAccess",
+        "type": "DirectAdmin"
+    },
+    {
+        "source": "intern_harsh",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "intern_harsh",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    },
+    {
+        "source": "svc_cicd_pipeline",
+        "target": "AdminAccess",
+        "type": "PrivilegeEscalation"
+    },
+    {
+        "source": "svc_cicd_pipeline",
+        "target": "FullAccess",
+        "type": "WildcardPolicy"
+    }
+]
